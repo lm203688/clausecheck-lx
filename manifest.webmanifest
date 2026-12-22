@@ -1,0 +1,16 @@
+{
+  "name": "ClauseCheck",
+  "short_name": "ClauseCheck",
+  "description": "Paste or import a contract (.txt) and get clause-level risk flags (High/Medium/Low) with plain-language explanations and negotiation suggestions. AI output is informational only and may miss risks. Local-first, bring your own Gemini key. No servers, no accounts, no telemetry.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f7f8fb",
+  "theme_color": "#7c3aed",
+  "orientation": "any",
+  "categories": ["productivity","education"],
+  "icons": [
+    { "src": "icons/icon-44.svg", "sizes": "44x44", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/icon-192.svg", "sizes": "192x192", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/icon-512.svg", "sizes": "512x512", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
