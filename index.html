@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Paste or import a contract (.txt) and get clause-level risk flags (High/Medium/Low) with plain-language explanations and negotiation suggestions. AI output is informational only and may miss risks. Local-first, bring your own Gemini key. No servers, no accounts, no telemetry." />
+  <title>ClauseCheck — AI-assisted contract review, local-first</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon-192.svg" />
+  <link rel="apple-touch-icon" href="icons/icon-192.svg" />
+  <meta name="theme-color" content="#7c3aed" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+</head>
+<body data-theme="light">
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/icon-44.svg" alt="" width="28" height="28" />
+      <div>
+        <h1>ClauseCheck</h1>
+        <p class="tagline">AI-assisted contract review, local-first</p>
+      </div>
+    </div>
+    <nav id="nav"></nav>
+  </header>
+
+  <main id="module-mount"></main>
+
+  <footer>
+    <p class="muted">ClauseCheck — AI-assisted contract review, local-first. All data stays on your device.</p>
+  </footer>
+
+  <script>window.PRODUCT_CONFIG = {"name":"ClauseCheck","modules":["db","gemini-extract","settings","limit","clausecheck","pro"],"primaryTab":"clausecheck","modulesCfg":{"db":{"name":"clausecheck","version":1,"stores":[{"name":"docs","keyPath":"id","indexes":[{"name":"createdAt","keyPath":"createdAt"}]},{"name":"reviews","keyPath":"id","indexes":[{"name":"docId","keyPath":"docId"}]}]},"settings":{"storageKey":"clausecheck_ai_key","providers":[{"id":"gemini","label":"Gemini","supported":true},{"id":"openai","label":"OpenAI","supported":false},{"id":"anthropic","label":"Anthropic","supported":false}]},"limit":{"prefix":"clausecheck_ai_","max":3,"period":"week"},"clausecheck":{}},"ai":{"required":["clauses"],"prompt":"You are ClauseCheck. Review only the contract text provided. Identify and explain potential risks in plain language. Do not claim to be a lawyer, do not give legal advice, do not guarantee that all risks are found, and do not issue an opinion on the enforceability or legality of any contract. Respond with JSON only: {\"clauses\":[{\"text\":\"clause text\",\"risk\":\"High|Medium|Low\",\"explain\":\"plain-language explanation\",\"suggestion\":\"suggested negotiation language\"}]}. Return JSON only.","mock":{"clauses":[{"text":"The Company may terminate this Agreement at any time without cause by giving written notice.","risk":"Medium","explain":"Offline preview only.","suggestion":"Replace with a defined notice period and cause requirement."}]}},"vendorFsrs":false,"vendorPdfjs":false,"buyoutLink":"https://snapmark-t3-checkout.pages.dev/?priceId=pri_B19_TBD_CLAUSECHECK&product=clausecheck","proKey":"clausecheck","proPrice":"19.99","about":{"name":"ClauseCheck","body":"<p>ClauseCheck is a local-first tool. Review contracts and clauses for potential risks on your device. No accounts, no servers, no telemetry.</p><h3>AI</h3><p>AI features use a bring-your-own-key model: requests go directly from your browser to the provider you configure (Gemini in v1). We are not in the middle, we do not store your key, and your key is held only for the session.</p><h3>Limits</h3><p>Free plan includes unlimited core features and up to 3 reviews per week (soft limit). Pro removes the limit and adds explanations, negotiation suggestions, and export.</p><h3>Scope</h3><p>ClauseCheck is an AI-assisted contract review tool. It analyzes contract and clause text you paste or upload, flags potential risks, and offers plain-language explanations and suggested negotiation language for your information only. Output is machine-generated, informational, and may contain errors or omissions. ClauseCheck is not a law firm, does not provide legal advice, and is not a substitute for review by a qualified attorney. You are responsible for having any contract independently reviewed by a qualified legal professional before signing or relying on it.</p>"}};</script>
+  <script type="module" src="js/boot.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('sw.js').catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>
