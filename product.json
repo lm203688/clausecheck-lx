@@ -1,0 +1,119 @@
+{
+  "name": "ClauseCheck",
+  "shortName": "ClauseCheck",
+  "tagline": "AI-assisted contract review, local-first",
+  "description": "Paste or import a contract (.txt) and get clause-level risk flags (High/Medium/Low) with plain-language explanations and negotiation suggestions. AI output is informational only and may miss risks. Local-first, bring your own Gemini key. No servers, no accounts, no telemetry.",
+  "theme": "#7c3aed",
+  "category": "Productivity",
+  "price": 19.99,
+  "currency": "USD",
+  "platforms": [
+    "PWA",
+    "Microsoft Store"
+  ],
+  "iconShape": "receipt",
+  "free": {
+    "text": "Contract review with clause extraction and basic risk highlighting, up to 3 reviews per week",
+    "aiLimit": "up to 3 reviews per week"
+  },
+  "pro": {
+    "text": "Everything in Free, unlimited reviews, plain-language explanations, negotiation suggestions, and export",
+    "price": "$19.99 once"
+  },
+  "features": [
+    "Paste contract text or import a .txt file (v1 reads plain text; .docx and .pdf arrive in v2)",
+    "Clause extraction: splits your contract into numbered clauses",
+    "Risk classification High/Medium/Low with basic highlighting",
+    "Plain-language explanations of what each risky clause means (Pro, with your own Gemini key)",
+    "Suggested negotiation language you can copy (Pro)",
+    "Export the review report (.md, opens in Word) and print to PDF (Pro)",
+    "All data stays on your device (IndexedDB, offline first)",
+    "Installable PWA (Windows, macOS, Linux, Android, iOS browsers)"
+  ],
+  "facts": [
+    {
+      "label": "Scope",
+      "value": "Reviews contracts only; does not generate contracts or review general documents"
+    },
+    {
+      "label": "AI",
+      "value": "Bring-your-own-key Gemini - we are not in the middle"
+    },
+    {
+      "label": "Output",
+      "value": "Informational only; not legal advice; have a qualified attorney review before signing"
+    },
+    {
+      "label": "Price",
+      "value": "$19.99 one-time (Pro); Free tier with soft limits"
+    },
+    {
+      "label": "Privacy",
+      "value": "No servers, no accounts, no telemetry"
+    }
+  ],
+  "comparison": {
+    "title": "ClauseCheck vs subscription tools",
+    "headers": [
+      "ClauseCheck",
+      "Subscription tools"
+    ],
+    "rows": [
+      [
+        "$19.99 once",
+        "$10-30/month"
+      ],
+      [
+        "100% on-device",
+        "Cloud account required"
+      ],
+      [
+        "AI with your own key",
+        "AI bundled in the subscription"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Does ClauseCheck replace a qualified attorney?",
+      "a": "No. ClauseCheck is an AI-assisted contract review tool. Output is machine-generated, informational, and may contain errors or omissions. ClauseCheck is not a law firm, does not provide legal advice, and is not a substitute for review by a qualified attorney. You are responsible for having any contract independently reviewed by a qualified legal professional before signing or relying on it."
+    },
+    {
+      "q": "Can ClauseCheck generate a contract?",
+      "a": "No. v1 reviews contracts only; it does not generate contracts and does not review general documents. .docx and .pdf import arrive in v2."
+    },
+    {
+      "q": "Where is my data stored?",
+      "a": "On your device in IndexedDB. Nothing is uploaded to us, and the app works offline."
+    },
+    {
+      "q": "How does the AI review work?",
+      "a": "It uses a bring-your-own-key model. The contract text is sent straight from your browser to the provider you configure (Gemini); we are not in the middle and we do not store the request. Check the provider policy before sending sensitive content."
+    },
+    {
+      "q": "Is there a free version?",
+      "a": "Yes - contract review with clause extraction and basic risk highlighting is free, up to 3 reviews per week. Pro unlocks unlimited reviews, plain-language explanations, negotiation suggestions, and export."
+    },
+    {
+      "q": "How much is Pro?",
+      "a": "$19.99 one-time, no subscription."
+    }
+  ],
+  "differentiator": "One-time price + a fully on-device tool + AI-assisted contract risk review.",
+  "keywords": [
+    "contract review",
+    "clause risk",
+    "contract risk analysis",
+    "negotiation suggestions",
+    "legal contract check",
+    "local",
+    "offline",
+    "privacy",
+    "ai contract review",
+    "contract checklist"
+  ],
+  "jsonldType": "SoftwareApplication",
+  "social": "ClauseCheck: AI-assisted contract review, local-first, $19.99 once.",
+  "ai": "Google Gemini (bring your own key)",
+  "crossLinks": []
+}
