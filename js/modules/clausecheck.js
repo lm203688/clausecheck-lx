@@ -69,7 +69,12 @@ export function makeClauseCheck(config, ctx) {
       if (t.length < 40 && out.length) { out[out.length - 1].text += ' ' + t; continue; }
       out.push({ text: t.slice(0, 1200) });
     }
-    return out.slice(0, 120).map((c) => Object.assign(c, classify(c.text), { text: c.text, risk: c.risk }));
+        return out.slice(0, 120).map((c) => {
+      const cls = classify(c.text);
+      // Classify once and read the result explicitly: passing { risk: c.risk } into
+      // Object.assign would evaluate c.risk before the assign ran and overwrite it with undefined.
+      return { text: c.text, risk: cls.risk, hits: cls.hits };
+    });
   }
 
   /* ---------- DB ---------- */
@@ -175,6 +180,13 @@ export function makeClauseCheck(config, ctx) {
   }
   const RISK_CLS = { High: 'risk-high', Medium: 'risk-med', Low: 'risk-low' };
 
+  function reviewSummaryHtml(review) {
+    const counts = { High: 0, Medium: 0, Low: 0 };
+    (review.clauses || []).forEach((c) => { counts[c.risk] = (counts[c.risk] || 0) + 1; });
+    return '<p><b>' + (review.clauses || []).length + ' clauses</b> — High ' + counts.High + ', Medium ' + counts.Medium + ', Low ' + counts.Low + '.' +
+      (review.note ? '<br><span class="muted small">' + esc(review.note) + '</span>' : '') + '</p>';
+  }
+
   async function render(el) {
     const api = el.__api;
     const docs = await listDocs();
@@ -210,10 +222,10 @@ export function makeClauseCheck(config, ctx) {
     const q = (x) => el.querySelector('[data-x="' + x + '"]');
     const qqa = (x) => el.querySelector('[data-x="' + x + '"]');
 
-    function runLocalAndStore(text, title) {
+    function runLocalAndStore(text, docId) {
       return runReview({ text }).then((r) => {
         if (!r.ok) return r;
-        return addReview(current ? current.id : 'doc-' + Date.now(), r.review.clauses, r.review.ai ? 'ai' : 'local').then(() => r);
+        return addReview(docId, r.review.clauses, r.review.ai ? 'ai' : 'local').then(() => r);
       });
     }
 
@@ -221,9 +233,19 @@ export function makeClauseCheck(config, ctx) {
       const text = q('text').value;
       if (!text.trim()) { q('notice').textContent = 'Paste contract text or choose a .txt file first.'; return; }
       const title = q('title').value.trim() || ('Contract ' + new Date().toISOString().slice(0, 10));
-      const s = await addDoc(title, text.slice(0, MAX_CHARS));
+      const s = await addDoc(title, String(text).slice(0, MAX_CHARS));
       if (!s.ok) { q('notice').textContent = 'Could not save the contract.'; return; }
+      // "Save & review": save the contract, then run the review and show the results.
+      const r = await runLocalAndStore(text, s.id);
       await render(el);
+      const box = q('aiout');
+      if (r.ok) {
+        box.innerHTML = reviewSummaryHtml(r.review);
+        q('notice').textContent = 'Contract saved and reviewed.';
+      } else {
+        box.innerHTML = '<p class="muted small">' + esc(r.error || 'Review failed.') + '</p>';
+        q('notice').textContent = 'Contract saved. ' + (r.error || '');
+      }
     });
     q('file').addEventListener('change', async () => {
       const f = q('file').files && q('file').files[0];
@@ -234,14 +256,21 @@ export function makeClauseCheck(config, ctx) {
     });
     q('ai').addEventListener('click', async () => {
       const text = q('text').value;
-      const r = await runLocalAndStore(text, q('title').value);
+      if (!String(text).trim()) { q('aiout').innerHTML = '<p class="muted small">Paste contract text or choose a .txt file first.</p>'; return; }
+      const normalized = String(text).slice(0, MAX_CHARS);
+      // Attach the review to a real contract record, even when the user never clicked
+      // "Save & review" first: otherwise the results panel finds nothing to display.
+      let docId = (current && current.text === normalized) ? current.id : null;
+      if (!docId) {
+        const title = q('title').value.trim() || ('Contract ' + new Date().toISOString().slice(0, 10));
+        const s = await addDoc(title, normalized);
+        docId = s.ok ? s.id : ('doc-' + Date.now());
+      }
+      const r = await runLocalAndStore(text, docId);
+      await render(el);
       const box = q('aiout');
       if (!r.ok) { box.innerHTML = '<p class="muted small">' + esc(r.error || 'Review failed.') + '</p>'; return; }
-      const counts = { High: 0, Medium: 0, Low: 0 };
-      r.review.clauses.forEach((c) => { counts[c.risk] = (counts[c.risk] || 0) + 1; });
-      box.innerHTML = '<p><b>' + r.review.clauses.length + ' clauses</b> — High ' + counts.High + ', Medium ' + counts.Medium + ', Low ' + counts.Low + '.' +
-        (r.review.note ? '<br><span class="muted small">' + esc(r.review.note) + '</span>' : '') + '</p>';
-      await render(el);
+      box.innerHTML = reviewSummaryHtml(r.review);
     });
     el.querySelectorAll('[data-del]').forEach((b) => {
       b.addEventListener('click', async () => { await api.removeDoc(b.dataset.del); await render(el); });
