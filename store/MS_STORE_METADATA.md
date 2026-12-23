@@ -42,5 +42,5 @@
 - Refund policy: https://lm203688.github.io/clausecheck-lx/pages/refund.html
 - All data stays on your device. No servers, no accounts, no telemetry.
 - ClauseCheck flags potential risks in contracts you paste or upload, with plain-language explanations. AI output is informational only and may miss risks; have a qualified attorney review contracts before signing.
-- **priceId placeholder:** pri_B19_TBD_CLAUSECHECK (wire the real Paddle price after product creation; checkout is disabled until then).
+- **priceId:** pri_01mag3mg3zbtp6520084h51dz7 (wire the real Paddle price after product creation; checkout is disabled until then).
 - **Trademark:** ClauseCheck is an independent contract review tool and is not affiliated with, endorsed by, or connected to any other company. It is not a law firm and does not provide legal advice.
